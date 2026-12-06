@@ -1,0 +1,342 @@
+{
+  "restaurant": {
+    "name": "Saffron & Ember",
+    "tagline": "Wood-Fired Kitchen & Craft Bowls",
+    "rating": 4.8,
+    "reviewCount": 1420,
+    "deliveryTime": "25–35 min",
+    "pickupTime": "15–20 min",
+    "minOrder": 10,
+    "freeDeliveryThreshold": 35,
+    "deliveryFee": 3.99,
+    "address": "420 Market Street, Suite 100, San Francisco, CA",
+    "phone": "(415) 555-0194",
+    "hours": "11:00 AM – 10:30 PM"
+  },
+  "categories": [
+    {
+      "id": "starters",
+      "name": "Starters",
+      "icon": "pi pi-sparkles",
+      "description": "Crispy bites & shareable small plates"
+    },
+    {
+      "id": "pizza",
+      "name": "Wood-Fired Pizza",
+      "icon": "pi pi-sun",
+      "description": "72-hour fermented sourdough crusts"
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers & Wraps",
+      "icon": "pi pi-box",
+      "description": "Brioche buns & chargrilled patties"
+    },
+    {
+      "id": "bowls",
+      "name": "Craft Bowls",
+      "icon": "pi pi-heart",
+      "description": "Wholesome grains, greens & proteins"
+    },
+    {
+      "id": "mains",
+      "name": "Signature Mains",
+      "icon": "pi pi-star",
+      "description": "Chef-curated hearty entrees"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "icon": "pi pi-gift",
+      "description": "House-made sweet finishes"
+    },
+    {
+      "id": "drinks",
+      "name": "Beverages",
+      "icon": "pi pi-bolt",
+      "description": "Freshly pressed juices & craft sodas"
+    }
+  ],
+  "items": [
+    {
+      "id": "st-1",
+      "name": "Truffle Parmesan Fries",
+      "categoryId": "starters",
+      "description": "Hand-cut Yukon gold fries tossed in white truffle oil, aged Parmigiano-Reggiano, and fresh parsley with roasted garlic aioli.",
+      "price": 8.95,
+      "image": "assets/images/food/starters.svg",
+      "rating": 4.9,
+      "reviewCount": 312,
+      "prepTimeMins": 10,
+      "calories": 480,
+      "popular": true,
+      "featured": true,
+      "dietary": ["veg", "gluten-free"],
+      "addOns": [
+        { "id": "ao-aioli", "name": "Extra Truffle Aioli", "price": 1.50 },
+        { "id": "ao-bacon", "name": "Crispy Smoked Bacon Bits", "price": 2.50 }
+      ]
+    },
+    {
+      "id": "st-2",
+      "name": "Crispy Cauliflower Bites",
+      "categoryId": "starters",
+      "description": "Tempura-battered cauliflower florets glazed in sweet chili sesame sauce, topped with toasted sesame seeds and scallions.",
+      "price": 10.50,
+      "image": "assets/images/food/starters.svg",
+      "rating": 4.7,
+      "reviewCount": 198,
+      "prepTimeMins": 12,
+      "calories": 390,
+      "popular": true,
+      "dietary": ["vegan", "spicy"],
+      "spiceLevels": ["Mild", "Medium", "Hot"],
+      "addOns": [
+        { "id": "ao-ranch", "name": "Vegan Herb Ranch", "price": 1.25 }
+      ]
+    },
+    {
+      "id": "st-3",
+      "name": "Burrata & Heirloom Bruschetta",
+      "categoryId": "starters",
+      "description": "Creamy Pugliese burrata over charred sourdough with marinated heirloom tomatoes, basil oil, and aged balsamic reduction.",
+      "price": 12.95,
+      "image": "assets/images/food/starters.svg",
+      "rating": 4.8,
+      "reviewCount": 145,
+      "prepTimeMins": 8,
+      "calories": 420,
+      "dietary": ["veg", "chef-special"]
+    },
+    {
+      "id": "pz-1",
+      "name": "Margherita Di Bufala",
+      "categoryId": "pizza",
+      "description": "San Marzano DOP tomato sauce, fresh buffalo mozzarella, sweet basil leaves, and extra virgin olive oil on a blistered sourdough crust.",
+      "price": 16.95,
+      "originalPrice": 18.95,
+      "image": "assets/images/food/pizza.svg",
+      "rating": 4.9,
+      "reviewCount": 428,
+      "prepTimeMins": 15,
+      "calories": 780,
+      "popular": true,
+      "featured": true,
+      "dietary": ["veg", "chef-special"],
+      "addOns": [
+        { "id": "ao-burrata", "name": "Whole Burrata Center", "price": 4.00 },
+        { "id": "ao-hot-honey", "name": "Calabrian Chili Honey", "price": 1.75 },
+        { "id": "ao-arugula", "name": "Fresh Wild Arugula", "price": 1.50 }
+      ]
+    },
+    {
+      "id": "pz-2",
+      "name": "Hot Honey Pepperoni",
+      "categoryId": "pizza",
+      "description": "Crispy cup-and-char pepperoni, aged provolone, whole milk mozzarella, crushed red pepper, and wildflower hot honey drizzle.",
+      "price": 18.95,
+      "image": "assets/images/food/pizza.svg",
+      "rating": 4.9,
+      "reviewCount": 389,
+      "prepTimeMins": 15,
+      "calories": 920,
+      "popular": true,
+      "dietary": ["spicy"],
+      "spiceLevels": ["Medium", "Extra Hot"],
+      "addOns": [
+        { "id": "ao-jalapeno", "name": "Pickled Jalapenos", "price": 1.25 },
+        { "id": "ao-hot-honey", "name": "Extra Hot Honey", "price": 1.75 }
+      ]
+    },
+    {
+      "id": "pz-3",
+      "name": "Wild Mushroom & Thyme",
+      "categoryId": "pizza",
+      "description": "Roasted cremini and shiitake mushrooms, caramelized onions, fontina, roasted garlic cream, and fresh lemon thyme.",
+      "price": 17.95,
+      "image": "assets/images/food/pizza.svg",
+      "rating": 4.7,
+      "reviewCount": 176,
+      "prepTimeMins": 16,
+      "calories": 810,
+      "dietary": ["veg"],
+      "addOns": [
+        { "id": "ao-truffle-oil", "name": "White Truffle Drizzle", "price": 2.50 }
+      ]
+    },
+    {
+      "id": "bg-1",
+      "name": "Ember Double Smash Burger",
+      "categoryId": "burgers",
+      "description": "Two seared grass-fed beef patties, melted sharp cheddar, caramelized onions, house dill pickles, and smoky ember sauce on toasted brioche.",
+      "price": 15.95,
+      "image": "assets/images/food/burgers.svg",
+      "rating": 4.8,
+      "reviewCount": 512,
+      "prepTimeMins": 14,
+      "calories": 860,
+      "popular": true,
+      "featured": true,
+      "dietary": ["chef-special"],
+      "addOns": [
+        { "id": "ao-avocado", "name": "Sliced Avocado", "price": 2.25 },
+        { "id": "ao-bacon-strip", "name": "Thick-Cut Bacon", "price": 2.75 },
+        { "id": "ao-fries-side", "name": "Side of Sea Salt Fries", "price": 4.50 }
+      ]
+    },
+    {
+      "id": "bg-2",
+      "name": "Nashville Crispy Chicken",
+      "categoryId": "burgers",
+      "description": "Buttermilk-brined crispy chicken thigh, cayenne-spiced glaze, tangy fennel slaw, and bread & butter pickles on brioche.",
+      "price": 14.95,
+      "image": "assets/images/food/burgers.svg",
+      "rating": 4.8,
+      "reviewCount": 294,
+      "prepTimeMins": 14,
+      "calories": 790,
+      "dietary": ["spicy"],
+      "spiceLevels": ["Mild", "Medium", "Nashville Hot"],
+      "addOns": [
+        { "id": "ao-cheese", "name": "Melted Pepper Jack", "price": 1.50 },
+        { "id": "ao-fries-side", "name": "Side of Sea Salt Fries", "price": 4.50 }
+      ]
+    },
+    {
+      "id": "bg-3",
+      "name": "Mediterranean Falafel Wrap",
+      "categoryId": "burgers",
+      "description": "Herb-packed crispy falafel, roasted red pepper hummus, cucumber-tomato relish, pickled turnips, and tahini drizzle in warm lavash.",
+      "price": 13.50,
+      "image": "assets/images/food/burgers.svg",
+      "rating": 4.6,
+      "reviewCount": 164,
+      "prepTimeMins": 10,
+      "calories": 610,
+      "dietary": ["vegan"]
+    },
+    {
+      "id": "bw-1",
+      "name": "Harissa Salmon Harvest Bowl",
+      "categoryId": "bowls",
+      "description": "Char-roasted Atlantic salmon over warm farro & baby kale, roasted sweet potato, avocado, pickled red onion, and lemon-tahini dressing.",
+      "price": 19.50,
+      "image": "assets/images/food/bowls.svg",
+      "rating": 4.9,
+      "reviewCount": 267,
+      "prepTimeMins": 15,
+      "calories": 640,
+      "popular": true,
+      "featured": true,
+      "dietary": ["gluten-free", "chef-special"],
+      "spiceLevels": ["Mild", "Medium"],
+      "addOns": [
+        { "id": "ao-egg", "name": "Soft-Boiled Jammy Egg", "price": 2.00 },
+        { "id": "ao-avocado", "name": "Extra Avocado", "price": 2.25 }
+      ]
+    },
+    {
+      "id": "bw-2",
+      "name": "Green Goddess Quinoa Bowl",
+      "categoryId": "bowls",
+      "description": "Tri-color quinoa, crispy chickpeas, charred broccolini, edamame, Persian cucumber, toasted pepitas, and avocado-herb dressing.",
+      "price": 14.95,
+      "image": "assets/images/food/bowls.svg",
+      "rating": 4.7,
+      "reviewCount": 188,
+      "prepTimeMins": 10,
+      "calories": 520,
+      "dietary": ["vegan", "gluten-free"],
+      "addOns": [
+        { "id": "ao-tofu", "name": "Sesame Glazed Tofu", "price": 3.50 },
+        { "id": "ao-feta", "name": "Crumbled Feta", "price": 2.00 }
+      ]
+    },
+    {
+      "id": "mn-1",
+      "name": "Saffron Butter Chicken & Naan",
+      "categoryId": "mains",
+      "description": "Slow-simmered tandoori chicken in velvety saffron-tomato masala, served with basmati rice and blistered garlic naan.",
+      "price": 20.50,
+      "image": "assets/images/food/mains.svg",
+      "rating": 4.9,
+      "reviewCount": 356,
+      "prepTimeMins": 18,
+      "calories": 890,
+      "popular": true,
+      "dietary": ["chef-special"],
+      "spiceLevels": ["Mild", "Medium", "Spicy"],
+      "addOns": [
+        { "id": "ao-naan", "name": "Extra Garlic Naan", "price": 3.25 },
+        { "id": "ao-raita", "name": "Cucumber Mint Raita", "price": 2.00 }
+      ]
+    },
+    {
+      "id": "mn-2",
+      "name": "Herb-Crusted Chicken Milanese",
+      "categoryId": "mains",
+      "description": "Golden panko-crusted chicken breast, shaved fennel & arugula salad, blistered cherry tomatoes, and lemon-caper butter.",
+      "price": 18.95,
+      "image": "assets/images/food/mains.svg",
+      "rating": 4.7,
+      "reviewCount": 152,
+      "prepTimeMins": 16,
+      "calories": 730,
+      "dietary": []
+    },
+    {
+      "id": "ds-1",
+      "name": "Warm Molten Chocolate Lava Cake",
+      "categoryId": "desserts",
+      "description": "70% dark Valrhona chocolate cake with a warm fudgy center, served with Madagascar vanilla bean gelato and sea salt.",
+      "price": 9.50,
+      "image": "assets/images/food/desserts.svg",
+      "rating": 4.9,
+      "reviewCount": 284,
+      "prepTimeMins": 12,
+      "calories": 540,
+      "popular": true,
+      "dietary": ["veg"]
+    },
+    {
+      "id": "ds-2",
+      "name": "Classic Espresso Tiramisu",
+      "categoryId": "desserts",
+      "description": "Espresso-soaked savoiardi layered with whipped mascarpone cream and dusted with Dutch-process cocoa.",
+      "price": 8.95,
+      "image": "assets/images/food/desserts.svg",
+      "rating": 4.8,
+      "reviewCount": 195,
+      "prepTimeMins": 5,
+      "calories": 430,
+      "dietary": ["veg"]
+    },
+    {
+      "id": "dr-1",
+      "name": "Blood Orange & Rosemary Fizz",
+      "categoryId": "drinks",
+      "description": "Freshly squeezed blood orange juice, house-made rosemary syrup, and sparkling mineral water over crushed ice.",
+      "price": 5.25,
+      "image": "assets/images/food/drinks.svg",
+      "rating": 4.8,
+      "reviewCount": 173,
+      "prepTimeMins": 4,
+      "calories": 110,
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "dr-2",
+      "name": "Mango Lassi Smoothie",
+      "categoryId": "drinks",
+      "description": "Alphonso mango puree blended with probiotic yogurt, a hint of green cardamom, and crushed pistachios.",
+      "price": 5.95,
+      "image": "assets/images/food/drinks.svg",
+      "rating": 4.9,
+      "reviewCount": 221,
+      "prepTimeMins": 5,
+      "calories": 240,
+      "popular": true,
+      "dietary": ["veg", "gluten-free"]
+    }
+  ]
+}
