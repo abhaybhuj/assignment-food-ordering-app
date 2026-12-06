@@ -1,0 +1,160 @@
+<div class="page-container cart-page">
+  <div class="page-header-row">
+    <div>
+      <h1>Your Cart</h1>
+      <p>Review your items and order summary before checkout</p>
+    </div>
+    <button
+      *ngIf="(items$ | async)?.length"
+      pButton
+      type="button"
+      label="Clear"
+      icon="pi pi-trash"
+      class="p-button-text p-button-danger p-button-sm"
+      (click)="clearCart()"
+    ></button>
+  </div>
+
+  <ng-container *ngIf="items$ | async as items">
+    <div class="cart-layout" *ngIf="items.length > 0; else emptyCart">
+      <div class="cart-items-col">
+        <div
+          class="free-delivery-banner"
+          *ngIf="(fulfillmentType$ | async) === 'delivery' && (summary$ | async) as summary"
+        >
+          <div class="banner-text">
+            <i class="pi pi-truck"></i>
+            <span *ngIf="getRemainingForFreeDelivery(summary.subtotal) > 0; else unlockedFree">
+              Add <strong>{{ getRemainingForFreeDelivery(summary.subtotal) | currency }}</strong> more for
+              <strong>FREE delivery</strong>
+            </span>
+            <ng-template #unlockedFree>
+              <span>You've unlocked <strong>FREE delivery!</strong></span>
+            </ng-template>
+          </div>
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="getFreeDeliveryProgress(summary.subtotal)"
+            ></div>
+          </div>
+        </div>
+
+        <div class="cart-item-card" *ngFor="let item of items">
+          <img [src]="item.menuItem.image" [alt]="item.menuItem.name" class="item-thumb" />
+
+          <div class="item-info">
+            <div class="item-top">
+              <h3>{{ item.menuItem.name }}</h3>
+              <button
+                type="button"
+                class="remove-icon-btn"
+                (click)="removeItem(item.cartItemId)"
+                aria-label="Remove item"
+              >
+                <i class="pi pi-times"></i>
+              </button>
+            </div>
+
+            <div class="item-mods" *ngIf="item.selectedSpiceLevel || item.selectedAddOns.length || item.specialInstructions">
+              <span *ngIf="item.selectedSpiceLevel">Spice: {{ item.selectedSpiceLevel }}</span>
+              <span *ngFor="let ao of item.selectedAddOns">+ {{ ao.name }}</span>
+              <span *ngIf="item.specialInstructions" class="note">"{{ item.specialInstructions }}"</span>
+            </div>
+
+            <div class="item-bottom">
+              <span class="item-price">{{ item.totalPrice | currency }}</span>
+              <div class="qty-stepper-sm">
+                <button type="button" (click)="updateQty(item.cartItemId, -1)" aria-label="Decrease">
+                  <i class="pi pi-minus"></i>
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" (click)="updateQty(item.cartItemId, 1)" aria-label="Increase">
+                  <i class="pi pi-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-col" *ngIf="summary$ | async as summary">
+        <div class="summary-card">
+          <h3>Fulfillment</h3>
+          <p-selectButton
+            [options]="fulfillmentOptions"
+            [ngModel]="fulfillmentType$ | async"
+            (ngModelChange)="onFulfillmentChange($event)"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="w-full fulfillment-toggle"
+          ></p-selectButton>
+
+          <div class="promo-section">
+            <label for="promo-input">Promo Code</label>
+            <div class="promo-row" *ngIf="!summary.promoCode; else activePromo">
+              <input
+                id="promo-input"
+                type="text"
+                pInputText
+                [(ngModel)]="promoInput"
+                placeholder="WELCOME10 or FREEDEL"
+                class="promo-field"
+              />
+              <button pButton type="button" label="Apply" (click)="applyPromo()"></button>
+            </div>
+            <ng-template #activePromo>
+              <div class="applied-promo">
+                <span><i class="pi pi-tag"></i> {{ summary.promoCode }} applied</span>
+                <button type="button" (click)="removePromo()">Remove</button>
+              </div>
+            </ng-template>
+          </div>
+
+          <p-divider></p-divider>
+
+          <div class="summary-lines">
+            <div class="line">
+              <span>Subtotal ({{ summary.itemCount }} items)</span>
+              <span>{{ summary.subtotal | currency }}</span>
+            </div>
+            <div class="line discount" *ngIf="summary.discount > 0">
+              <span>Promo Discount</span>
+              <span>-{{ summary.discount | currency }}</span>
+            </div>
+            <div class="line">
+              <span>Estimated Tax (8%)</span>
+              <span>{{ summary.tax | currency }}</span>
+            </div>
+            <div class="line">
+              <span>Delivery Fee</span>
+              <span>{{ summary.deliveryFee === 0 ? 'FREE' : (summary.deliveryFee | currency) }}</span>
+            </div>
+            <div class="line total">
+              <span>Total</span>
+              <span>{{ summary.total | currency }}</span>
+            </div>
+          </div>
+
+          <a
+            routerLink="/checkout"
+            pButton
+            class="checkout-cta"
+            label="Proceed to Checkout"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+          ></a>
+        </div>
+      </aside>
+    </div>
+
+    <ng-template #emptyCart>
+      <div class="empty-state">
+        <i class="pi pi-shopping-cart"></i>
+        <h3>Your cart is empty</h3>
+        <p>Explore our wood-fired pizzas, smash burgers, and craft bowls to start your order.</p>
+        <a routerLink="/menu" pButton label="Browse Menu" icon="pi pi-th-large"></a>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

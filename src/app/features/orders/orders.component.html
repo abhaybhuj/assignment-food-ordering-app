@@ -1,0 +1,58 @@
+<div class="page-container orders-page">
+  <div class="orders-header">
+    <h1>Order History</h1>
+    <p>Your recent orders saved locally on this device</p>
+  </div>
+
+  <ng-container *ngIf="orders$ | async as orders">
+    <div class="orders-list" *ngIf="orders.length > 0; else noOrders">
+      <article class="order-card" *ngFor="let order of orders">
+        <div class="order-top">
+          <div>
+            <span class="order-id">#{{ order.orderId }}</span>
+            <span class="order-date">{{ order.createdAt | date: 'medium' }}</span>
+          </div>
+          <span class="status-pill">
+            <i class="pi pi-check-circle"></i> {{ order.status | titlecase }}
+          </span>
+        </div>
+
+        <div class="order-meta">
+          <span>
+            <i class="pi" [ngClass]="order.fulfillmentType === 'delivery' ? 'pi-truck' : 'pi-shopping-bag'"></i>
+            {{ order.fulfillmentType | titlecase }}
+          </span>
+          <span>{{ order.summary.itemCount }} items</span>
+          <strong>{{ order.summary.total | currency }}</strong>
+        </div>
+
+        <div class="order-items">
+          <div class="item-line" *ngFor="let item of order.items">
+            <span>{{ item.quantity }} × {{ item.menuItem.name }}</span>
+            <span>{{ item.totalPrice | currency }}</span>
+          </div>
+        </div>
+
+        <div class="order-actions">
+          <button
+            pButton
+            type="button"
+            label="Reorder"
+            icon="pi pi-refresh"
+            class="p-button-outlined p-button-sm"
+            (click)="reorder(order)"
+          ></button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #noOrders>
+      <div class="empty-state">
+        <i class="pi pi-receipt"></i>
+        <h3>No orders yet</h3>
+        <p>Once you place an order, your receipt and order details will appear here.</p>
+        <a routerLink="/menu" pButton label="Explore Menu"></a>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

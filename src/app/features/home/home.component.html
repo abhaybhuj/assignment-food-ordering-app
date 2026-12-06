@@ -1,0 +1,120 @@
+<div class="page-container home-page">
+  <section class="hero-card" *ngIf="restaurant$ | async as info">
+    <div class="hero-badge">
+      <i class="pi pi-star-fill"></i>
+      <span>{{ info.rating }} ({{ info.reviewCount | number }} reviews)</span>
+      <span class="dot">•</span>
+      <span>Open until 10:30 PM</span>
+    </div>
+
+    <h1 class="hero-title">Wood-Fired Flavor, Delivered Fresh.</h1>
+    <p class="hero-sub">
+      {{ info.tagline }} — handcrafted sourdough pizzas, smash burgers, and warm harvest bowls.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/menu" pButton class="hero-cta">
+        <span>Browse Menu</span>
+        <i class="pi pi-arrow-right"></i>
+      </a>
+      <span class="promo-pill">
+        <i class="pi pi-tag"></i> Use <strong>WELCOME10</strong> for 10% off
+      </span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <i class="pi pi-truck"></i>
+        <div>
+          <span class="stat-val">{{ info.deliveryTime }}</span>
+          <span class="stat-lbl">Delivery</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <i class="pi pi-shopping-bag"></i>
+        <div>
+          <span class="stat-val">{{ info.pickupTime }}</span>
+          <span class="stat-lbl">Pickup</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <i class="pi pi-gift"></i>
+        <div>
+          <span class="stat-val">Free &gt; {{ info.freeDeliveryThreshold | currency:'USD':'symbol':'1.0-0' }}</span>
+          <span class="stat-lbl">Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Explore Categories</h2>
+      <a routerLink="/menu" class="see-all">See all</a>
+    </div>
+
+    <div class="category-strip">
+      <button
+        type="button"
+        class="category-chip"
+        *ngFor="let cat of categories$ | async"
+        (click)="goToCategory(cat.id)"
+      >
+        <span class="cat-icon"><i [class]="cat.icon"></i></span>
+        <span class="cat-name">{{ cat.name }}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Chef's Featured</h2>
+      <a routerLink="/menu" class="see-all">Full menu</a>
+    </div>
+
+    <div class="food-grid">
+      <app-food-card
+        *ngFor="let item of featuredItems$ | async"
+        [item]="item"
+      ></app-food-card>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Most Popular</h2>
+      <a routerLink="/menu" class="see-all">View all</a>
+    </div>
+
+    <div class="food-grid">
+      <app-food-card
+        *ngFor="let item of popularItems$ | async"
+        [item]="item"
+      ></app-food-card>
+    </div>
+  </section>
+
+  <section class="info-banner" *ngIf="restaurant$ | async as info">
+    <div class="info-col">
+      <i class="pi pi-map-marker"></i>
+      <div>
+        <h4>Visit Our Kitchen</h4>
+        <p>{{ info.address }}</p>
+      </div>
+    </div>
+    <div class="info-col">
+      <i class="pi pi-clock"></i>
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Daily • {{ info.hours }}</p>
+      </div>
+    </div>
+    <div class="info-col">
+      <i class="pi pi-phone"></i>
+      <div>
+        <h4>Need Assistance?</h4>
+        <p>{{ info.phone }}</p>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,207 @@
+<div class="page-container checkout-page">
+  <ng-container *ngIf="confirmedOrder as order; else checkoutFlow">
+    <section class="confirmation-card">
+      <div class="confirm-icon">
+        <i class="pi pi-check"></i>
+      </div>
+      <span class="confirm-badge">Order Confirmed</span>
+      <h1>Thank you, {{ order.customer.fullName }}!</h1>
+      <p class="confirm-sub">
+        Your {{ order.fulfillmentType }} order <strong>#{{ order.orderId }}</strong> is being prepared.
+        Estimated {{ order.fulfillmentType === 'delivery' ? 'arrival' : 'pickup' }} in
+        <strong>{{ order.estimatedMinutes }} mins</strong>.
+      </p>
+
+      <div class="confirm-details">
+        <div class="detail-row">
+          <span>Fulfillment</span>
+          <strong>{{ order.fulfillmentType | titlecase }}</strong>
+        </div>
+        <div class="detail-row" *ngIf="order.fulfillmentType === 'delivery'">
+          <span>Deliver To</span>
+          <strong>
+            {{ order.customer.streetAddress
+            }}{{ order.customer.apartment ? ', ' + order.customer.apartment : '' }},
+            {{ order.customer.city }}
+          </strong>
+        </div>
+        <div class="detail-row" *ngIf="order.fulfillmentType === 'pickup' && (restaurant$ | async) as info">
+          <span>Pickup Location</span>
+          <strong>{{ info.address }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Contact</span>
+          <strong>{{ order.customer.phone }} • {{ order.customer.email }}</strong>
+        </div>
+      </div>
+
+      <div class="receipt-box">
+        <h3>Order Receipt</h3>
+        <div class="receipt-item" *ngFor="let item of order.items">
+          <span>{{ item.quantity }} × {{ item.menuItem.name }}</span>
+          <span>{{ item.totalPrice | currency }}</span>
+        </div>
+        <p-divider></p-divider>
+        <div class="receipt-item total">
+          <span>Total Paid</span>
+          <span>{{ order.summary.total | currency }}</span>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <a routerLink="/orders" pButton label="View Order History" class="p-button-outlined"></a>
+        <a routerLink="/menu" pButton label="Order More Food" icon="pi pi-th-large"></a>
+      </div>
+    </section>
+  </ng-container>
+
+  <ng-template #checkoutFlow>
+    <div class="checkout-header">
+      <a routerLink="/cart" class="back-link">
+        <i class="pi pi-arrow-left"></i> Back to Cart
+      </a>
+      <h1>Checkout</h1>
+    </div>
+
+    <ng-container *ngIf="items$ | async as items">
+      <div class="checkout-layout" *ngIf="items.length > 0; else emptyCheckout">
+        <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" class="checkout-form-col">
+          <div class="form-card">
+            <h2>1. Delivery or Pickup</h2>
+            <p-selectButton
+              [options]="fulfillmentOptions"
+              [ngModel]="fulfillmentType"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="onFulfillmentChange($event)"
+              optionLabel="label"
+              optionValue="value"
+              styleClass="w-full"
+            ></p-selectButton>
+
+            <div class="pickup-info" *ngIf="fulfillmentType === 'pickup' && (restaurant$ | async) as info">
+              <i class="pi pi-map-marker"></i>
+              <div>
+                <strong>Pickup at {{ info.name }}</strong>
+                <p>{{ info.address }} • Ready in {{ info.pickupTime }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2>2. Customer Information</h2>
+            <div class="field-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name *</label>
+                <input id="fullName" type="text" pInputText formControlName="fullName" placeholder="Alex Morgan" />
+                <small class="error-msg" *ngIf="hasError('fullName')">Please enter your full name.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone Number *</label>
+                <input id="phone" type="tel" pInputText formControlName="phone" placeholder="(415) 555-0142" />
+                <small class="error-msg" *ngIf="hasError('phone')">Enter a valid phone number.</small>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="email">Email Address *</label>
+                <input id="email" type="email" pInputText formControlName="email" placeholder="alex@example.com" />
+                <small class="error-msg" *ngIf="hasError('email')">Enter a valid email address.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card" *ngIf="fulfillmentType === 'delivery'">
+            <h2>3. Delivery Address</h2>
+            <div class="field-grid">
+              <div class="form-field full-span">
+                <label for="streetAddress">Street Address *</label>
+                <input id="streetAddress" type="text" pInputText formControlName="streetAddress" placeholder="742 Evergreen Terrace" />
+                <small class="error-msg" *ngIf="hasError('streetAddress')">Street address is required for delivery.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="apartment">Apt / Suite (Optional)</label>
+                <input id="apartment" type="text" pInputText formControlName="apartment" placeholder="Apt 4B" />
+              </div>
+
+              <div class="form-field">
+                <label for="city">City *</label>
+                <input id="city" type="text" pInputText formControlName="city" placeholder="San Francisco" />
+                <small class="error-msg" *ngIf="hasError('city')">City is required.</small>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="deliveryNotes">Delivery Instructions (Optional)</label>
+                <textarea
+                  id="deliveryNotes"
+                  pInputTextarea
+                  rows="2"
+                  formControlName="deliveryNotes"
+                  placeholder="Gate code, leave at door, ring bell..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="checkout-summary-col" *ngIf="summary$ | async as summary">
+          <div class="form-card summary-sticky">
+            <h2>Order Summary</h2>
+            <div class="mini-items">
+              <div class="mini-row" *ngFor="let item of items">
+                <span>{{ item.quantity }} × {{ item.menuItem.name }}</span>
+                <span>{{ item.totalPrice | currency }}</span>
+              </div>
+            </div>
+
+            <p-divider></p-divider>
+
+            <div class="summary-totals">
+              <div class="tot-row">
+                <span>Subtotal</span>
+                <span>{{ summary.subtotal | currency }}</span>
+              </div>
+              <div class="tot-row discount" *ngIf="summary.discount > 0">
+                <span>Discount</span>
+                <span>-{{ summary.discount | currency }}</span>
+              </div>
+              <div class="tot-row">
+                <span>Tax (8%)</span>
+                <span>{{ summary.tax | currency }}</span>
+              </div>
+              <div class="tot-row">
+                <span>{{ fulfillmentType === 'delivery' ? 'Delivery Fee' : 'Pickup Fee' }}</span>
+                <span>{{ summary.deliveryFee === 0 ? 'FREE' : (summary.deliveryFee | currency) }}</span>
+              </div>
+              <div class="tot-row grand-total">
+                <span>Final Amount</span>
+                <span>{{ summary.total | currency }}</span>
+              </div>
+            </div>
+
+            <button
+              pButton
+              type="button"
+              class="place-order-btn"
+              [loading]="isSubmitting"
+              [disabled]="isSubmitting"
+              (click)="placeOrder()"
+            >
+              <span>Place Order</span>
+              <span>{{ summary.total | currency }}</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <ng-template #emptyCheckout>
+        <div class="empty-state">
+          <i class="pi pi-shopping-bag"></i>
+          <h3>No items to checkout</h3>
+          <p>Add some delicious dishes to your cart first.</p>
+          <a routerLink="/menu" pButton label="Browse Menu"></a>
+        </div>
+      </ng-template>
+    </ng-container>
+  </ng-template>
+</div>

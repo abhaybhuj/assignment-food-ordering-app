@@ -1,0 +1,123 @@
+.menu-header {
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0 0 0.2rem;
+    font-size: 1.55rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+}
+
+.menu-controls {
+  position: sticky;
+  top: 60px;
+  z-index: 40;
+  background: var(--surface-ground);
+  padding: 0.65rem 0 0.75rem;
+  margin: -1px 0 0.65rem;
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.7rem 2.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-card);
+  font-size: 0.92rem;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 0.7rem;
+  background: var(--surface-muted);
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.category-tabs,
+.dietary-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.cat-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #fff;
+  }
+}
+
+.diet-filter-chip {
+  flex: 0 0 auto;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1px dashed var(--surface-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: #ecfdf5;
+    border-style: solid;
+    border-color: #10b981;
+    color: #047857;
+  }
+}
+
+.results-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}

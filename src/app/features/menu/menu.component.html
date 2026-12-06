@@ -1,0 +1,81 @@
+<div class="page-container menu-page">
+  <div class="menu-header">
+    <h1>Our Menu</h1>
+    <p>Freshly prepared to order. Tap any dish to customize.</p>
+  </div>
+
+  <div class="menu-controls">
+    <div class="search-box">
+      <i class="pi pi-search search-icon"></i>
+      <input
+        type="search"
+        pInputText
+        [formControl]="searchControl"
+        placeholder="Search pizzas, burgers, bowls, drinks..."
+        aria-label="Search menu items"
+        class="search-input"
+      />
+      <button
+        *ngIf="searchControl.value"
+        type="button"
+        class="clear-btn"
+        (click)="searchControl.setValue('')"
+        aria-label="Clear search"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+
+    <div class="category-tabs" role="tablist" aria-label="Food categories">
+      <button
+        type="button"
+        class="cat-tab"
+        [class.active]="(selectedCategory$ | async) === 'all'"
+        (click)="selectCategory('all')"
+      >
+        All Items
+      </button>
+      <button
+        type="button"
+        class="cat-tab"
+        *ngFor="let cat of categories$ | async"
+        [class.active]="(selectedCategory$ | async) === cat.id"
+        (click)="selectCategory(cat.id)"
+      >
+        <i [class]="cat.icon"></i>
+        <span>{{ cat.name }}</span>
+      </button>
+    </div>
+
+    <div class="dietary-strip">
+      <button
+        type="button"
+        *ngFor="let opt of dietaryOptions"
+        class="diet-filter-chip"
+        [class.active]="(selectedDietary$ | async) === opt.tag"
+        (click)="toggleDietary(opt.tag)"
+      >
+        {{ opt.label }}
+      </button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="filteredItems$ | async as items">
+    <div class="results-meta">
+      <span>Showing {{ items.length }} {{ items.length === 1 ? 'dish' : 'dishes' }}</span>
+    </div>
+
+    <div class="food-grid" *ngIf="items.length > 0; else emptyState">
+      <app-food-card *ngFor="let item of items" [item]="item"></app-food-card>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <i class="pi pi-search"></i>
+        <h3>No matching dishes found</h3>
+        <p>Try adjusting your search or clearing active dietary filters.</p>
+        <button pButton type="button" label="Reset Filters" (click)="resetFilters()"></button>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>
