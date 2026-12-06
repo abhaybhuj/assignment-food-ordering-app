@@ -1,0 +1,75 @@
+<article
+  class="food-card"
+  (click)="openDetails()"
+  tabindex="0"
+  (keydown.enter)="openDetails()"
+  [attr.aria-label]="'View details for ' + item.name"
+>
+  <div class="card-media">
+    <img [src]="item.image" [alt]="item.name" loading="lazy" />
+    <span class="popular-chip" *ngIf="item.popular">
+      <i class="pi pi-bolt"></i> Popular
+    </span>
+    <span class="rating-chip">
+      <i class="pi pi-star-fill"></i> {{ item.rating | number: '1.1-1' }}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <div class="card-tags" *ngIf="item.dietary.length">
+      <span
+        *ngFor="let tag of item.dietary.slice(0, 2)"
+        class="diet-pill"
+        [ngClass]="'diet-' + tag"
+      >
+        {{ getDietaryLabel(tag) }}
+      </span>
+      <span class="prep-time">{{ item.prepTimeMins }} min</span>
+    </div>
+
+    <h3 class="card-title">{{ item.name }}</h3>
+    <p class="card-desc">{{ item.description }}</p>
+
+    <div class="card-footer">
+      <div class="price-group">
+        <span class="price">{{ item.price | currency }}</span>
+        <span class="orig-price" *ngIf="item.originalPrice">
+          {{ item.originalPrice | currency }}
+        </span>
+      </div>
+
+      <ng-container *ngIf="quantity$ | async as qty; else addBtn">
+        <div class="qty-stepper" (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            class="step-btn"
+            (click)="decrement($event)"
+            aria-label="Decrease quantity"
+          >
+            <i class="pi pi-minus"></i>
+          </button>
+          <span class="qty-val">{{ qty }}</span>
+          <button
+            type="button"
+            class="step-btn"
+            (click)="increment($event)"
+            aria-label="Increase quantity"
+          >
+            <i class="pi pi-plus"></i>
+          </button>
+        </div>
+      </ng-container>
+
+      <ng-template #addBtn>
+        <button
+          type="button"
+          class="add-btn"
+          (click)="quickAdd($event)"
+          [attr.aria-label]="'Add ' + item.name + ' to cart'"
+        >
+          <i class="pi pi-plus"></i> Add
+        </button>
+      </ng-template>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,100 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [showHeader]="false"
+  styleClass="item-detail-dialog"
+  (onHide)="onHide()"
+>
+  <ng-container *ngIf="item">
+    <div class="detail-hero">
+      <img [src]="item.image" [alt]="item.name" />
+      <button
+        type="button"
+        class="close-btn"
+        (click)="onHide()"
+        aria-label="Close item details"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+
+    <div class="detail-content">
+      <div class="detail-meta">
+        <span class="meta-chip"><i class="pi pi-star-fill"></i> {{ item.rating }} ({{ item.reviewCount }})</span>
+        <span class="meta-chip"><i class="pi pi-clock"></i> {{ item.prepTimeMins }} min</span>
+        <span class="meta-chip"><i class="pi pi-bolt"></i> {{ item.calories }} kcal</span>
+      </div>
+
+      <h2 class="detail-title">{{ item.name }}</h2>
+      <p class="detail-desc">{{ item.description }}</p>
+
+      <div class="option-section" *ngIf="item.spiceLevels?.length">
+        <h4>Spice Level</h4>
+        <div class="spice-pills">
+          <button
+            type="button"
+            *ngFor="let level of item.spiceLevels"
+            class="spice-pill"
+            [class.active]="selectedSpiceLevel === level"
+            (click)="selectedSpiceLevel = level"
+          >
+            {{ level }}
+          </button>
+        </div>
+      </div>
+
+      <div class="option-section" *ngIf="item.addOns?.length">
+        <h4>Optional Add-ons</h4>
+        <div class="addon-list">
+          <label class="addon-row" *ngFor="let addon of item.addOns">
+            <div class="addon-left">
+              <p-checkbox
+                name="addons"
+                [value]="addon"
+                [(ngModel)]="selectedAddOns"
+              ></p-checkbox>
+              <span>{{ addon.name }}</span>
+            </div>
+            <span class="addon-price">+{{ addon.price | currency }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="option-section">
+        <h4>Special Instructions</h4>
+        <textarea
+          pInputTextarea
+          [(ngModel)]="specialInstructions"
+          rows="3"
+          placeholder="Allergies, extra napkins, sauce on the side..."
+          class="instructions-input"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="detail-footer">
+      <div class="qty-control">
+        <button type="button" (click)="changeQty(-1)" aria-label="Decrease quantity">
+          <i class="pi pi-minus"></i>
+        </button>
+        <span>{{ quantity }}</span>
+        <button type="button" (click)="changeQty(1)" aria-label="Increase quantity">
+          <i class="pi pi-plus"></i>
+        </button>
+      </div>
+
+      <button
+        pButton
+        type="button"
+        class="add-order-btn"
+        (click)="addToCart()"
+      >
+        <span>Add to Cart</span>
+        <span>{{ computedTotal | currency }}</span>
+      </button>
+    </div>
+  </ng-container>
+</p-dialog>

@@ -1,0 +1,20 @@
+<div class="floating-cart-wrap" *ngIf="viewState$ | async as state">
+  <a
+    *ngIf="state.visible"
+    routerLink="/cart"
+    class="floating-cart-bar"
+    aria-label="View shopping cart"
+  >
+    <div class="cart-bar-left">
+      <span class="cart-pill">{{ state.summary.itemCount }}</span>
+      <div class="cart-bar-text">
+        <span class="cart-bar-title">View Cart</span>
+        <span class="cart-bar-sub">Subtotal {{ state.summary.subtotal | currency }}</span>
+      </div>
+    </div>
+    <span class="cart-bar-cta">
+      <span>{{ state.summary.total | currency }}</span>
+      <i class="pi pi-arrow-right"></i>
+    </span>
+  </a>
+</div>

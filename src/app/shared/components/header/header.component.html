@@ -1,0 +1,36 @@
+<header class="app-header">
+  <div class="header-inner">
+    <a routerLink="/" class="brand" aria-label="Saffron & Ember Home">
+      <span class="brand-mark" aria-hidden="true">
+        <i class="pi pi-sun"></i>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Saffron &amp; Ember</span>
+        <span class="brand-sub">Wood-Fired Kitchen</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="fulfillment-pill"
+      *ngIf="fulfillmentType$ | async as fulfillment"
+      (click)="toggleFulfillment(fulfillment)"
+      [attr.aria-label]="'Switch fulfillment mode, currently ' + fulfillment"
+    >
+      <i class="pi" [ngClass]="fulfillment === 'delivery' ? 'pi-truck' : 'pi-shopping-bag'"></i>
+      <span>{{ fulfillment === 'delivery' ? 'Delivery • 25–35m' : 'Pickup • 15–20m' }}</span>
+      <i class="pi pi-sync pill-swap" aria-hidden="true"></i>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/menu" routerLinkActive="active">Menu</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/cart" class="desktop-cart-btn" routerLinkActive="active">
+        <i class="pi pi-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count-pill" *ngIf="(itemCount$ | async) as count">{{ count }}</span>
+      </a>
+    </nav>
+  </div>
+</header>
