@@ -18,6 +18,8 @@
   position: sticky;
   top: 60px;
   z-index: 40;
+  min-width: 0;
+  max-width: 100%;
   background: var(--surface-ground);
   padding: 0.65rem 0 0.75rem;
   margin: -1px 0 0.65rem;
@@ -67,7 +69,9 @@
 .dietary-strip {
   display: flex;
   gap: 0.5rem;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
