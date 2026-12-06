@@ -2,6 +2,10 @@
 
 A modern, **mobile-first Progressive Web Application (PWA)** for online restaurant ordering, built with **Angular 15**, **PrimeNG 15**, **RxJS**, and **LocalStorage** persistence — requiring zero backend server.
 
+- **Live Application**: https://assignment-food-ordering-app.vercel.app/
+- **Menu Page**: https://assignment-food-ordering-app.vercel.app/menu
+- **GitHub Repository**: https://github.com/abhaybhuj/assignment-food-ordering-app
+
 ---
 
 ## Key Features
