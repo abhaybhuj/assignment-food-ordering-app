@@ -1,0 +1,199 @@
+:root {
+  --brand-primary: #ea580c;
+  --brand-primary-dark: #c2410c;
+  --brand-accent: #f59e0b;
+  --brand-soft: #fff7ed;
+
+  --surface-ground: #faf8f5;
+  --surface-card: #ffffff;
+  --surface-muted: #f3f4f6;
+  --surface-border: #e5e7eb;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-ground);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.section-block {
+  margin-bottom: 1.75rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .see-all {
+    color: var(--brand-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+.diet-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+
+  &.diet-veg,
+  &.diet-vegan {
+    background: #ecfdf5;
+    color: #047857;
+  }
+
+  &.diet-spicy {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  &.diet-chef-special {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+
+  &.diet-gluten-free {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.25rem;
+  background: var(--surface-card);
+  border: 1px dashed var(--surface-border);
+  border-radius: 20px;
+
+  i {
+    font-size: 2.25rem;
+    color: var(--brand-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0 0 1.15rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* PrimeNG mobile-first adjustments */
+.p-button {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  border-radius: 999px;
+
+  &:hover {
+    background: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+  }
+}
+
+.p-button.p-button-outlined {
+  background: transparent;
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.p-button.p-button-text {
+  background: transparent;
+  border-color: transparent;
+}
+
+.p-selectbutton.w-full {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.p-dialog.item-detail-dialog {
+  width: 100vw;
+  max-width: 540px;
+  max-height: 92vh;
+  margin: 0;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  align-self: flex-end;
+
+  .p-dialog-content {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.p-toast {
+  max-width: calc(100vw - 2rem);
+}
+
+@media (min-width: 640px) {
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .p-dialog.item-detail-dialog {
+    border-radius: 22px;
+    align-self: center;
+    margin: 1rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .page-container {
+    padding: 1.5rem;
+  }
+
+  .food-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+  }
+}

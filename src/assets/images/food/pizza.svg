@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <defs>
+    <linearGradient id="bg-pz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FECACA"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="20" fill="url(#bg-pz)"/>
+  <circle cx="200" cy="132" r="92" fill="#D97706"/>
+  <circle cx="200" cy="132" r="78" fill="#DC2626"/>
+  <circle cx="200" cy="132" r="70" fill="#FDE68A"/>
+  <circle cx="172" cy="108" r="14" fill="#B91C1C"/>
+  <circle cx="228" cy="105" r="13" fill="#B91C1C"/>
+  <circle cx="235" cy="152" r="15" fill="#B91C1C"/>
+  <circle cx="168" cy="156" r="13" fill="#B91C1C"/>
+  <circle cx="202" cy="134" r="12" fill="#B91C1C"/>
+  <ellipse cx="195" cy="95" rx="9" ry="5" transform="rotate(-25 195 95)" fill="#16A34A"/>
+  <ellipse cx="212" cy="166" rx="10" ry="5" transform="rotate(20 212 166)" fill="#16A34A"/>
+  <ellipse cx="155" cy="132" rx="9" ry="5" transform="rotate(40 155 132)" fill="#16A34A"/>
+</svg>
