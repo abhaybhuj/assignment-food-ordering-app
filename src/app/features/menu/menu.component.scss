@@ -17,12 +17,11 @@
 .menu-controls {
   position: sticky;
   top: 60px;
-  z-index: 40;
+  z-index: 90;
   min-width: 0;
-  max-width: 100%;
-  background: var(--surface-ground);
-  padding: 0.65rem 0 0.75rem;
-  margin: -1px 0 0.65rem;
+  background: var(--surface-ground, #faf8f5);
+  padding: 0.65rem 1rem 0.75rem;
+  margin: 0 -1rem 0.65rem;
   border-bottom: 1px solid var(--surface-border);
   display: flex;
   flex-direction: column;
@@ -124,4 +123,11 @@
   color: var(--text-muted);
   font-weight: 600;
   margin-bottom: 0.75rem;
+}
+
+@media (min-width: 992px) {
+  .menu-controls {
+    margin: 0 0 0.75rem;
+    padding: 0.65rem 0 0.75rem;
+  }
 }
